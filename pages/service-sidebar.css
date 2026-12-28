@@ -1,0 +1,212 @@
+aside {
+	width: 250px;
+	height: 100%;
+	position: fixed;
+	top: 0;
+	bottom: 0;
+	left: 0;
+	background: #fff;
+	border-right: 0 solid #e4e4e4;
+	z-index: 11;
+	box-shadow: 0 .3rem .8rem rgba(0, 0, 0, .12)!important;
+	transition: all .2s ease-out
+}
+
+.sidebar-header {
+	width: 250px;
+	height: 60px;
+	display: flex;
+	align-items: center;
+	position: fixed;
+	top: 0;
+	bottom: 0;
+	padding: 0 15px;
+	z-index: 5;
+	background: #fff;
+	background-clip: padding-box;
+	border-bottom: 1px solid #e4e4e4
+}
+
+.logo-icon {
+	width: 30px
+}
+
+.logo-text {
+	font-size: 22px;
+	margin-left: 10px;
+	margin-bottom: 0;
+	letter-spacing: 1px;
+	color: #5e72e4
+}
+
+.toggle-icon {
+	font-size: 22px;
+	cursor: pointer;
+	color: #5e72e4
+}
+
+.topbar {
+	position: fixed;
+	top: 0;
+	left: 250px;
+	right: 0;
+	height: 60px;
+	background: #fff;
+	border-bottom: 1px solid rgb(228 228 228 / 0%);
+	z-index: 10;
+	box-shadow: 0 .125rem .25rem rgba(0, 0, 0, .075)!important
+}
+
+.topbar .navbar {
+	width: 100%;
+	height: 60px;
+	padding-left: 1.5rem;
+    padding-right: 1.5rem;
+}
+
+.page-wrapper {
+	height: 100%;
+	margin-top: 60px;
+	margin-bottom: 30px;
+	margin-left: 250px
+}
+
+.page-content {
+	padding: 1.5rem 1.5rem 0.7rem 1.5rem
+}
+
+.page-footer {
+	background: #fff;
+	left: 250px;
+	right: 0;
+	bottom: 0;
+	position: fixed;
+	text-align: center;
+	padding: 7px;
+	font-size: 14px;
+	border-top: 1px solid #e4e4e4;
+	z-index: 3
+}
+
+.wrapper.toggled .topbar {
+	left: 70px
+}
+
+.wrapper.toggled .page-wrapper {
+	margin-left: 70px
+}
+
+.wrapper.toggled .page-footer {
+	left: 70px
+}
+
+aside ul {
+	padding: 0;
+	margin: 0;
+	list-style: none;
+	background: 0 0
+}
+
+aside .metismenu {
+	background: 0 0;
+	display: -webkit-box;
+	display: -ms-flexbox;
+	display: flex;
+	padding: 10px;
+	margin-top: 60px;
+	-webkit-box-orient: vertical;
+	-webkit-box-direction: normal;
+	-ms-flex-direction: column;
+	flex-direction: column
+}
+
+aside .metismenu li+li {
+	margin-top: 5px
+}
+
+aside .metismenu li:first-child {
+	margin-top: 5px
+}
+
+aside .metismenu li:last-child {
+	margin-bottom: 5px
+}
+
+aside .metismenu>li {
+	display: -webkit-box;
+	display: -ms-flexbox;
+	display: flex;
+	-webkit-box-orient: vertical;
+	-webkit-box-direction: normal;
+	-ms-flex-direction: column;
+	flex-direction: column;
+	position: relative
+}
+
+aside .metismenu a {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: left;
+	padding: 8px 15px;
+	font-size: 15px;
+	color: #5f5f5f;
+	outline-width: 0;
+	text-overflow: ellipsis;
+	overflow: hidden;
+	letter-spacing: .5px;
+	border: 1px solid #ffffff00;
+	transition: all .3s ease-out
+}
+
+aside .metismenu a .parent-icon {
+	font-size: 24px;
+	line-height: 1
+}
+
+aside .metismenu a .menu-title {
+	margin-left: 10px
+}
+
+aside .metismenu ul a {
+	padding: 6px 15px 6px 15px;
+	font-size: 15px;
+	border: 0
+}
+
+aside .metismenu ul a i {
+	margin-right: 10px
+}
+
+aside .metismenu ul {
+	border: 1px solid #ededed;
+	background: #fff
+}
+
+aside .metismenu ul ul a {
+	padding: 8px 15px 8px 30px
+}
+
+aside .metismenu ul ul ul a {
+	padding: 8px 15px 8px 45px
+}
+
+aside .metismenu .mm-active>a,
+aside .metismenu a:active,
+aside .metismenu a:focus,
+aside .metismenu a:hover {
+	color: #5e72e4;
+	text-decoration: none;
+	background-color: rgba(94, 114, 228, 0.12)
+}
+
+.menu-label {
+	padding: 20px 15px 5px 5px;
+	color: #b0afaf;
+	text-transform: uppercase;
+	font-size: 12px;
+	letter-spacing: .5px
+}
+
+
+aside{overflow-y:auto;overflow-x:hidden;font-family:Arial,sans-serif}aside .sidebar-header{position:sticky;top:0;bottom:auto}aside .metismenu{margin-top:0;list-style:none;padding:10px}aside .parent-icon img{width:30px;height:30px;object-fit:contain}aside .logo-icon{width:30px}aside .logo-text{font-size:18px;line-height:1.2;margin:0 0 0 10px}aside .toggle-icon{display:none}aside .badge-instant{background:#28a745;color:white;font-size:10px;padding:2px 6px;border-radius:8px}aside .d-none{display:none!important}aside .menu-title{margin-left:10px}aside .metismenu a{border-radius:0}aside .metismenu a.active{color:#5e72e4;background:rgba(94,114,228,.12)}

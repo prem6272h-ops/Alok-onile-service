@@ -1,0 +1,502 @@
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.4.14/dist/sweetalert2.all.min.js"></script><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Cyber Cafe / Digital Seva / CSC Service Center homepage for PAN card, Aadhaar PVC, NPCI status check, challan check, GST finder and more digital services." />
+  <meta name="keywords" content="Cyber Cafe, Digital Seva, CSC Center, PAN Card Apply, Aadhaar PVC, NPCI Status, Challan Check, GST Finder" />
+  <meta name="author" content="MTG Digital Seva" />
+  <title>Digital Seva | Cyber Cafe Services</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="/assets/css/homesite.css" rel="stylesheet">
+  <link rel="shortcut icon" type="image/x-icon" href="https://ajprint.in/admin/uploads/369413Radhika Logo.png">
+  
+  <!-- Custom CSS for PRO Design -->
+  <style>
+    /* Dark Hero Section styling */
+    .hero {
+      background: linear-gradient(135deg, #0b192c, #1e3e62);
+      color: #ffffff;
+      padding: 60px 0;
+    }
+    .hero h1 {
+      color: #ffffff;
+      font-size: 2.5rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+    .hero p {
+      color: #cbd5e1;
+      font-size: 1rem;
+      margin-bottom: 30px;
+      line-height: 1.6;
+    }
+    
+    /* PRO 4-Column Grid Layout */
+    .new-services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px; /* Increased gap for cleaner look */
+      margin-top: 40px;
+    }
+    
+    @media (min-width: 1024px) {
+      .new-services-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    /* Premium Service Card Design */
+    .new-service-card {
+      background: #ffffff;
+      border-radius: 16px; /* Smoother rounded corners */
+      padding: 28px 24px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03); /* Soft, large shadow */
+      border: 1px solid rgba(0, 0, 0, 0.02);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      color: inherit;
+    }
+
+    .new-service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08); /* Stronger shadow on hover */
+      border-color: #e2e8f0;
+    }
+
+    /* PRO Gradient Icon Box (Orange to Green) */
+    .new-icon-wrap {
+      width: 54px;
+      height: 54px;
+      background: linear-gradient(135deg, #f59e0b 0%, #84cc16 100%); /* Premium gradient */
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      margin-bottom: 20px;
+      color: #111111; /* Dark icon inside */
+      box-shadow: 0 8px 20px rgba(132, 204, 22, 0.25); /* Subtle glow matching gradient */
+    }
+
+    .new-service-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0 0 10px 0;
+    }
+
+    .new-service-card p {
+      font-size: 14px;
+      color: #64748b; /* Professional slate gray text */
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* =========================================
+       PRO LEGAL NOTICE & TERMS SECTION
+       ========================================= */
+    .legal-notice-section {
+      background: #f8fafc; /* Very soft premium background */
+      padding: 80px 0;
+      border-top: 1px solid #e2e8f0;
+    }
+    
+    .legal-header {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 40px auto;
+    }
+    
+    .legal-header h2 {
+      font-size: 28px;
+      color: #0f172a;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    
+    .legal-header p {
+      color: #64748b;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .pro-legal-container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 15px 50px rgba(0,0,0,0.05);
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+    }
+
+    /* Individual Legal Blocks */
+    .legal-block {
+      padding: 35px 40px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .legal-block:last-child {
+      border-bottom: none;
+    }
+
+    /* Color Coded Warning/Info Sections */
+    .legal-block.danger {
+      background: #fffafa; /* Very light red */
+      border-left: 6px solid #ef4444; /* Red border */
+    }
+    .legal-block.warning {
+      background: #fffdfa; /* Very light orange */
+      border-left: 6px solid #f59e0b; /* Orange border */
+    }
+    .legal-block.success {
+      background: #f8fffa; /* Very light green */
+      border-left: 6px solid #10b981; /* Green border */
+    }
+    .legal-block.info {
+      background: #ffffff;
+      border-left: 6px solid #3b82f6; /* Blue border */
+    }
+
+    .legal-block h4 {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 18px;
+      font-weight: 700;
+      color: #1e293b;
+      margin-top: 0;
+      margin-bottom: 16px;
+    }
+    
+    .legal-block p {
+      color: #475569;
+      font-size: 15px;
+      line-height: 1.7;
+      margin-bottom: 10px;
+    }
+    
+    .legal-block ul {
+      color: #475569;
+      font-size: 15px;
+      line-height: 1.7;
+      padding-left: 20px;
+      margin: 0;
+    }
+    
+    .legal-block ul li {
+      margin-bottom: 8px;
+    }
+
+    .legal-block ul li::marker {
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container navbar">
+      <a href="#home" class="logo">
+        <div class="logo-badge">💻</div>
+        <div>
+          <span>AJ PRINT - PAN Online Services , Pan Card Online</span>
+          <small>Cyber Cafe & Online Services</small>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navMenu">
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#services">Services</a>
+        <a href="#legal" class="nav-legal">Terms</a>
+        <a href="/auth" class="btn btn-primary">Login</a>
+      </nav>
+
+      <button class="menu-toggle" id="menuBtn" aria-label="Toggle menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Dark Hero Section -->
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="tag" style="background: rgba(255,255,255,0.1); padding: 6px 14px; border-radius: 20px; display: inline-block; margin-bottom: 20px; font-size: 13px; border: 1px solid rgba(255,255,255,0.2);">🇮🇳 Digital India Services • Fast & Trusted</div>
+          <h1>India No #1 Digital Print Portal for Aadhaar, PAN, PVC & More</h1>
+          <p>Aadhaar, PAN & PVC card printing + BBPS, AEPS, FASTag, Insurance & more secure payouts with instant commissions on a single print portal for retailers and VLEs.</p>
+
+          <div class="hero-actions" style="display: flex; gap: 15px; flex-wrap: wrap;">
+            <a href="/auth" class="btn" style="background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff; padding: 14px 28px; border-radius: 10px; font-weight: 600; text-decoration: none; box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);">Create Account on Print Portal</a>
+            <a href="/auth" class="btn" style="background: linear-gradient(135deg, #10b981, #059669); color: #fff; padding: 14px 28px; border-radius: 10px; font-weight: 600; text-decoration: none; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);">Login to Print Portal</a>
+          </div>
+
+          <div class="hero-points" style="margin-top: 35px; display: flex; gap: 25px; font-size: 14px; color: #94a3b8; font-weight: 500;">
+            <span>🔐 Secure Process</span>
+            <span>⚡ Quick Service</span>
+            <span>📱 Mobile Friendly</span>
+          </div>
+        </div>
+
+        <div class="hero-card reveal" style="display: flex; justify-content: center; align-items: center;">
+          <div style="font-size: 140px; text-align: center; opacity: 0.8; filter: drop-shadow(0 0 30px rgba(255,255,255,0.1));">🌐</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Grid Section -->
+    <section class="section" id="services" style="background: #fcfcfc;">
+      <div class="container">
+        <div class="section-head-row reveal">
+          <div class="section-title" style="text-align:left; margin:0; max-width:650px;">
+            <span style="color: #f59e0b; font-weight: 700; text-transform: uppercase; font-size: 13px; letter-spacing: 1px;">Our Main Services</span>
+            <h2 style="font-size: 32px; color: #0f172a; margin-top: 10px;">Complete Cyber Cafe Solutions</h2>
+            <p style="color: #64748b; font-size: 16px;">Choose the service you need and start your process quickly from one dashboard.</p>
+          </div>
+
+          <div class="service-search">
+            <span>🔎</span>
+            <input type="text" id="serviceSearch" placeholder="Search a service..." style="border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 15px 10px 40px; width: 100%; max-width: 300px;"/>
+          </div>
+        </div>
+
+        <div class="new-services-grid" id="servicesGrid">
+          
+          <div class="new-service-card reveal" data-title="Mobile Recharge">
+            <div class="new-icon-wrap">📱</div>
+            <h3>Mobile Recharge</h3>
+            <p>Instant prepaid & postpaid recharge for all operators via the print portal.</p>
+          </div>
+
+          <div class="new-service-card reveal" data-title="DTH Recharge">
+            <div class="new-icon-wrap">📺</div>
+            <h3>DTH Recharge</h3>
+            <p>Recharge any DTH provider in seconds from your print portal account.</p>
+          </div>
+
+          <div class="new-service-card reveal" data-title="Electricity Bill">
+            <div class="new-icon-wrap">💡</div>
+            <h3>Electricity Bill</h3>
+            <p>Pay electricity bills from any state instantly using the print portal.</p>
+          </div>
+
+          <div class="new-service-card reveal" data-title="Gas Bill">
+            <div class="new-icon-wrap">🔥</div>
+            <h3>Gas Bill</h3>
+            <p>Pay PNG & LPG gas bills securely with our print portal gateway.</p>
+          </div>
+
+          <div class="new-service-card reveal" data-title="Water Bill">
+            <div class="new-icon-wrap">💧</div>
+            <h3>Water Bill</h3>
+            <p>Pay Jal Board / Nagar Nigam water bills inside the print portal.</p>
+          </div>
+
+          <div class="new-service-card reveal" data-title="Broadband / Landline">
+            <div class="new-icon-wrap">📡</div>
+            <h3>Broadband / Landline</h3>
+            <p>Pay FTTH, DSL & Landline bills in a few clicks on the print portal.</p>
+          </div>
+
+          <div class="new-service-card reveal" data-title="Insurance">
+            <div class="new-icon-wrap">🛡️</div>
+            <h3>Insurance</h3>
+            <p>Renew health, life or vehicle insurance online from your print portal.</p>
+          </div>
+
+          <div class="new-service-card reveal" data-title="FASTag">
+            <div class="new-icon-wrap">🛣️</div>
+            <h3>FASTag</h3>
+            <p>Recharge FASTag for any bank instantly through our print portal.</p>
+          </div>
+
+          <div class="new-service-card reveal" data-title="AEPS / Micro ATM">
+            <div class="new-icon-wrap">🏧</div>
+            <h3>AEPS / Micro ATM</h3>
+            <p>Cash withdrawal, mini statement & balance check via AEPS on the print portal.</p>
+          </div>
+
+          <div class="new-service-card reveal" data-title="Loan / EMI">
+            <div class="new-icon-wrap">💸</div>
+            <h3>Loan / EMI</h3>
+            <p>EMI, credit card & finance repayments managed in one print portal.</p>
+          </div>
+
+          <div class="new-service-card reveal" data-title="Municipal Tax">
+            <div class="new-icon-wrap">🏛️</div>
+            <h3>Municipal Tax</h3>
+            <p>Property/House tax payments (where available) through the print portal.</p>
+          </div>
+
+          <div class="new-service-card reveal" data-title="Education Fees">
+            <div class="new-icon-wrap">🎓</div>
+            <h3>Education Fees</h3>
+            <p>School/College/Exam fee payments using the secure print portal.</p>
+          </div>
+          
+          <div class="new-service-card reveal" data-title="New PAN Card Apply">
+            <div class="new-icon-wrap">🪪</div>
+            <h3>New PAN Card Apply</h3>
+            <p>Easy support for new PAN card application with fast form filling.</p>
+          </div>
+
+          <div class="new-service-card reveal" data-title="PVC Aadhaar Print">
+            <div class="new-icon-wrap">🆔</div>
+            <h3>PVC Aadhaar Print</h3>
+            <p>High-quality PVC Aadhaar printing managed via the print portal.</p>
+          </div>
+          
+          <div class="new-service-card reveal" data-title="NPCI Status Check">
+            <div class="new-icon-wrap">🏦</div>
+            <h3>NPCI Status Check</h3>
+            <p>Check NPCI mapping and bank link status with quick digital support.</p>
+          </div>
+
+          <div class="new-service-card reveal" data-title="GST Number Finder">
+            <div class="new-icon-wrap">🧾</div>
+            <h3>GST Number Finder</h3>
+            <p>Search GST number details and get quick business verification assistance.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PRO Legal Notice & Terms Section -->
+    <section class="legal-notice-section" id="legal">
+      <div class="container">
+        
+        <div class="legal-header reveal">
+          <h2>⚠️ Important Legal Notice & Terms of Use</h2>
+          <p>Please read these guidelines carefully before using AK PRO Portal. By proceeding, you agree to comply with all government regulations.</p>
+        </div>
+
+        <div class="pro-legal-container reveal">
+          
+          <!-- INFO BLOCK -->
+          <div class="legal-block info">
+            <h4><span style="font-size: 24px;">ℹ️</span> Welcome to AK PRO Portal</h4>
+            <p>AK PRO Portal केवल Legal एवं Government Guidelines के अनुसार उपलब्ध सेवाओं की जानकारी और आवेदन प्रक्रिया में सहायता प्रदान करता है। हमारा उद्देश्य यूजर्स को सही और अधिकृत माध्यम से सरकारी सेवाओं का उपयोग करने में मदद करना है।</p>
+          </div>
+
+          <!-- DANGER BLOCK -->
+          <div class="legal-block danger">
+            <h4 style="color: #b91c1c;"><span style="font-size: 24px;">🚫</span> Strictly Prohibited Activities</h4>
+            <p>AK PRO Portal किसी भी प्रकार की निम्नलिखित गतिविधियों को समर्थन या अनुमति नहीं देता:</p>
+            <ul>
+              <li>Fake या Edited Documents बनाना।</li>
+              <li>Manual PAN Card तैयार करना।</li>
+              <li>Manual Aadhaar Card तैयार करना या उसमें अवैध बदलाव करना।</li>
+              <li>Manual Voter ID बनाना या Manual Passbook संशोधित करना।</li>
+              <li>किसी भी Government Portal को Bypass करना।</li>
+              <li>किसी अन्य व्यक्ति की पहचान का दुरुपयोग करना।</li>
+              <li>किसी भी प्रकार की Fraud, Illegal या Unauthorized Government Service का उपयोग करना।</li>
+            </ul>
+          </div>
+
+          <!-- SUCCESS BLOCK -->
+          <div class="legal-block success">
+            <h4 style="color: #047857;"><span style="font-size: 24px;">✅</span> What We Actually Provide</h4>
+            <p>AK PRO Portal केवल निम्न प्रकार की Legal Services और जानकारी उपलब्ध कराता है:</p>
+            <ul>
+              <li>Mobile Recharge & Bill Payments.</li>
+              <li>PVC Card Printing (Authorized Process only).</li>
+              <li>Government Services की जानकारी एवं Official Process Guidance.</li>
+              <li>Government Portal पर Service Apply करने का सही तरीका।</li>
+            </ul>
+            <p style="margin-top: 10px; font-weight: 500;">हम किसी भी Government Website को Bypass करने, Fake Document बनाने या किसी भी Illegal कार्य में सहायता नहीं करते।</p>
+          </div>
+
+          <!-- WARNING BLOCK -->
+          <div class="legal-block warning">
+            <h4 style="color: #b45309;"><span style="font-size: 24px;">⚖️</span> User Responsibility & Termination Policy</h4>
+            <p>यदि कोई User इस Portal का उपयोग किसी भी प्रकार की Illegal, Fraudulent या Government Rules के विरुद्ध गतिविधि के लिए करता है, तो उसकी पूरी जिम्मेदारी स्वयं User की होगी। AK PRO Portal, उसके Admin, Developer या Team ऐसी किसी भी अवैध गतिविधि के लिए उत्तरदायी नहीं होंगे।</p>
+            <p><strong>🚨 Account Termination:</strong> यदि किसी User की History, Logs या Activity में किसी भी प्रकार की Illegal या Suspicious Activity पाई जाती है, तो उसकी User ID बिना किसी पूर्व सूचना के तुरंत Suspend या Permanently Delete की जा सकती है। Wallet Balance, Services या Account पर लिया गया निर्णय अंतिम होगा।</p>
+            <p style="margin-top: 15px; font-size: 14px; color: #b45309; font-weight: 600;">⚠️ Warning: Portal का उपयोग करते समय सभी Government Rules एवं भारतीय कानूनों का पालन करें। By using this portal, you agree to follow all applicable laws, rules and the Terms of Use of AK PRO Portal.</p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact CTA Section -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="cta-box reveal" style="background: linear-gradient(135deg, #0f172a, #1e293b); border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.1);">
+          <div>
+            <h2 style="color: #fff;">Visit Our Cyber Cafe Today</h2>
+            <p style="color: #cbd5e1;">Get fast digital service support for PAN, Aadhaar, GST, banking checks, printing and many more online works from one reliable center.</p>
+          </div>
+          <div class="cta-actions">
+            <a href="https://wa.me/8562828368" target="_blank" class="btn btn-success" style="padding: 12px 24px; border-radius: 8px;">WhatsApp</a>
+            <a href="tel:+8562828368" class="btn btn-outline" style="padding: 12px 24px; border-radius: 8px; color: #fff; border-color: rgba(255,255,255,0.3);">Call Now</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-wrap">
+      <p>© 2026 Digital Seva Center. All rights reserved.</p>
+
+      <div class="footer-links">
+        <a href="terms-and-condition.php">Terms & Conditions</a>
+        <a href="privacy_policy.php">Privacy Policy</a>
+      </div>
+
+      <div class="social-links">
+        <a href="#" aria-label="Facebook">📘</a>
+        <a href="#" aria-label="Instagram">📸</a>
+        <a href="#" aria-label="YouTube">▶️</a>
+        <a href="#" aria-label="WhatsApp">💬</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navMenu = document.getElementById('navMenu');
+
+    menuBtn.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+      menuBtn.textContent = navMenu.classList.contains('active') ? '✕' : '☰';
+    });
+
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('active');
+        menuBtn.textContent = '☰';
+      });
+    });
+
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    reveals.forEach(item => observer.observe(item));
+
+    const searchInput = document.getElementById('serviceSearch');
+    const serviceCards = document.querySelectorAll('#servicesGrid .new-service-card');
+
+    searchInput.addEventListener('input', function () {
+      const value = this.value.toLowerCase().trim();
+
+      serviceCards.forEach(card => {
+        const title = card.dataset.title.toLowerCase();
+        card.style.display = title.includes(value) ? 'flex' : 'none';
+      });
+    });
+  </script>
+</body>
+</html>

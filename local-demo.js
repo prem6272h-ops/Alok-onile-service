@@ -1,0 +1,1 @@
+document.addEventListener('click',function(e){const a=e.target.closest('[data-logout]');if(a){e.preventDefault();sessionStorage.removeItem('alokDemo');sessionStorage.removeItem('alokName');sessionStorage.removeItem('alokOnlineCurrentUser');location.href='auth.html';}});
